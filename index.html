@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortadería Splitter</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel-2:#1d212a; --line:#272c37;
+    --ink:#e8eaf0; --muted:#8b93a7; --faint:#5b6273;
+    --accent:#46e0b0; --accent-soft:#46e0b01a;
+    --evar:#7aa2ff; --prop:#f0a35e; --event:#c98bff; --warn:#ff6b6b;
+    --add:#46e0b0; --rem:#ff6b6b; --chg:#f0a35e;
+    --mono:"SF Mono",ui-monospace,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(900px 500px at 85% -10%, #1b2230 0%, transparent 60%), var(--bg);
+    color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.45;
+    min-height:100vh; padding:clamp(14px,3vw,28px);
+  }
+
+  /* header */
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .logo{font-family:var(--mono);font-weight:600;letter-spacing:-.02em;font-size:clamp(18px,3.5vw,24px)}
+  .logo .tck{color:var(--accent)} .logo .sep{color:var(--faint);margin:0 .15em}
+  header .tag{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+  header .credit{margin-left:auto;font-size:12px;color:var(--faint)}
+  header .credit a{color:var(--muted);text-decoration:none} header .credit a:hover{color:var(--accent)}
+
+  /* layout: input | results | history */
+  .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(0,260px);gap:16px;align-items:start}
+  @media (max-width:1180px){ .grid{grid-template-columns:minmax(0,360px) minmax(0,1fr)} .col-history{grid-column:1/-1} }
+  @media (max-width:820px){ .grid{grid-template-columns:1fr} }
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+
+  .input-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .input-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .hit-badge{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);border:1px solid #46e0b033;white-space:nowrap}
+  .hit-badge[data-empty]{background:#ffffff08;color:var(--faint);border-color:var(--line)}
+
+  textarea{width:100%;border:0;background:var(--panel-2);color:var(--ink);font-family:var(--mono);font-size:12.5px;line-height:1.55;padding:14px;resize:vertical;display:block}
+  textarea:focus{outline:none;background:#20242e}
+  #introd{min-height:200px}
+  #completa{min-height:130px;color:var(--muted)}
+
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+  button{font-family:var(--sans);font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:8px 13px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,background .15s,transform .05s}
+  button:hover{border-color:#3a4150;background:#232834}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.primary{border-color:#46e0b055;background:var(--accent-soft);color:var(--accent)}
+  button.primary:hover{background:#46e0b022}
+  button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+  .hint{padding:10px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.7}
+  .hint b{color:var(--muted);font-weight:600} .hint code{font-family:var(--mono);color:var(--muted)}
+
+  .notice{margin-top:14px;padding:10px 13px;border-radius:8px;border:1px solid #ff6b6b33;background:#ff6b6b12;color:#ffb4b4;font-size:12px;font-family:var(--mono);display:none}
+  .notice.show{display:block}
+
+  /* result blocks */
+  .results{display:grid;gap:16px}
+  @media (min-width:1320px){ .results.two{grid-template-columns:1fr 1fr;align-items:start} }
+  .block-head{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .block-head .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .block-head h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .block-head .count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);background:#ffffff08;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+  .dot.config{background:var(--accent)} .dot.evar{background:var(--evar)} .dot.prop{background:var(--prop)} .dot.event{background:var(--event)} .dot.device{background:var(--muted)}
+  .dot.eparam{background:#5ec8e0} .dot.uprop{background:#e09bd0} .dot.ecom{background:#9fd45e} .dot.session{background:#8b93a7}
+
+  table.kv{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+  table.kv tr{border-top:1px solid var(--line)} table.kv tr:first-child{border-top:0}
+  table.kv td{padding:7px 14px;vertical-align:top}
+  table.kv td.k{width:30%;min-width:110px;color:var(--muted);text-align:right;white-space:nowrap;font-weight:600}
+  table.kv td.v{color:var(--ink);word-break:break-word}
+  table.kv td.v .empty{color:var(--faint);font-style:italic}
+  .b-evar td.k{color:var(--evar)} .b-prop td.k{color:var(--prop)} .b-event td.k{color:var(--event)}
+  .b-eparam td.k{color:#5ec8e0} .b-uprop td.k{color:#e09bd0} .b-ecom td.k{color:#9fd45e}
+
+  .empty-state{padding:34px 18px;text-align:center;color:var(--faint);font-size:13px}
+  .empty-state .big{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:6px}
+
+  /* history panel */
+  .hist-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .hist-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .hist-head .n{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);background:#ffffff08;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+  .hist-list{max-height:62vh;overflow:auto}
+  .hist-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);cursor:pointer;transition:background .12s}
+  .hist-item:first-child{border-top:0}
+  .hist-item:hover{background:var(--panel-2)}
+  .hist-item.sel-a{box-shadow:inset 3px 0 0 var(--accent)}
+  .hist-item.sel-b{box-shadow:inset 3px 0 0 var(--evar)}
+  .hi-check{width:18px;height:18px;border:1px solid var(--line);border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--bg)}
+  .hist-item.sel-a .hi-check{background:var(--accent);border-color:var(--accent)}
+  .hist-item.sel-b .hi-check{background:var(--evar);border-color:var(--evar)}
+  .hi-body{min-width:0;flex:1}
+  .hi-name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hi-src{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;margin-right:6px;vertical-align:1px;letter-spacing:.03em}
+  .hi-src.aa{background:#e0455522;color:#ff8a8a} .hi-src.ga4{background:#f0a35e22;color:var(--prop)}
+  .hi-meta{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hi-type{display:inline-block;font-family:var(--mono);font-size:9.5px;padding:1px 6px;border-radius:99px;background:var(--accent-soft);color:var(--accent);border:1px solid #46e0b033;margin-right:6px}
+  .hi-x{flex:none;width:24px;height:24px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .hi-x:hover{background:#ff6b6b18;color:var(--warn);border-color:#ff6b6b33}
+  .hi-x svg{width:13px;height:13px}
+  .hist-empty{padding:24px 14px;text-align:center;color:var(--faint);font-size:12px;line-height:1.6}
+  .hist-foot{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px}
+  .hist-foot button{flex:1;justify-content:center;font-size:12px;padding:8px 10px}
+  .cmp-hint{padding:8px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--faint);text-align:center}
+
+  /* compare view (modal overlay) */
+  .overlay{position:fixed;inset:0;background:#0b0d12cc;backdrop-filter:blur(3px);z-index:60;display:none;padding:clamp(12px,3vw,40px);overflow:auto}
+  .overlay.show{display:block}
+  .cmp{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cmp-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .cmp-top h2{margin:0;font-size:15px}
+  .cmp-top .x{margin-left:auto}
+  .cmp-legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+  .cmp-legend span{display:inline-flex;align-items:center;gap:6px}
+  .lg-dot{width:9px;height:9px;border-radius:2px;flex:none}
+  .lg-add{background:var(--add)} .lg-rem{background:var(--rem)} .lg-chg{background:var(--chg)} .lg-eq{background:var(--faint)}
+  .cmp-cols{display:flex;gap:12px;padding:12px 18px 4px;font-family:var(--mono);font-size:11.5px}
+  .cmp-cols .ca{color:var(--accent)} .cmp-cols .cb{color:var(--evar)}
+  .cmp-summary{display:flex;gap:18px;flex-wrap:wrap;padding:0 18px 12px;font-size:12px;color:var(--muted)}
+  .cmp-summary b{font-family:var(--mono)}
+  .cmp-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+  .cmp-table th{position:sticky;top:0;background:var(--panel-2);text-align:left;padding:9px 18px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);font-weight:600}
+  .cmp-table td{padding:8px 18px;border-top:1px solid var(--line);vertical-align:top;word-break:break-word}
+  .cmp-table td.key{color:var(--muted);font-weight:600;white-space:nowrap}
+  .cmp-table tr.r-add{background:#46e0b00d} .cmp-table tr.r-add td.key{color:var(--add)}
+  .cmp-table tr.r-rem{background:#ff6b6b0d} .cmp-table tr.r-rem td.key{color:var(--rem)}
+  .cmp-table tr.r-chg{background:#f0a35e0d} .cmp-table tr.r-chg td.key{color:var(--chg)}
+  .cmp-table .va,.cmp-table .vb{display:block}
+  .cmp-table .gone{color:var(--faint);font-style:italic}
+  .cmp-table .tagcell{width:1%;white-space:nowrap}
+  .difftag{font-size:9.5px;padding:1px 7px;border-radius:99px;font-weight:700;letter-spacing:.04em}
+  .difftag.add{background:#46e0b022;color:var(--add)} .difftag.rem{background:#ff6b6b22;color:var(--rem)} .difftag.chg{background:#f0a35e22;color:var(--chg)} .difftag.eq{background:#ffffff0a;color:var(--faint)}
+  .cmp-filter{display:flex;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .cmp-filter button{font-size:11.5px;padding:6px 11px}
+  .cmp-filter button.on{border-color:#46e0b055;background:var(--accent-soft);color:var(--accent)}
+  .cmp-scroll{max-height:calc(100vh - 320px);overflow:auto}
+
+  /* instructions overlay */
+  .help-btn{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer;background:transparent;transition:border-color .15s,color .15s;display:inline-flex;align-items:center;gap:6px}
+  .help-btn:hover{border-color:#46e0b055;color:var(--accent)}
+  .help-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .instr{max-width:780px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .instr-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .instr-top h2{margin:0;font-size:15px}
+  .instr-top .x{margin-left:auto}
+  .instr-body{padding:6px 0;max-height:calc(100vh - 160px);overflow:auto}
+  .instr-section{padding:16px 22px 18px}
+  .instr-section+.instr-section{border-top:1px solid var(--line)}
+  .instr-section h3{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .instr-section h3 .idot{width:8px;height:8px;border-radius:50%;flex:none}
+  .instr-section p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.65}
+  .instr-section p:last-child{margin-bottom:0}
+  .instr-section code{font-family:var(--mono);font-size:12px;background:var(--panel-2);padding:2px 6px;border-radius:4px;color:var(--ink)}
+  .instr-section ul{margin:6px 0 8px;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.7}
+  .instr-section li{margin-bottom:3px}
+  .instr-section .kbd{display:inline-block;font-family:var(--mono);font-size:11px;background:var(--panel-2);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--ink);vertical-align:1px}
+
+  /* toast */
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel-2);border:1px solid #46e0b055;color:var(--accent);padding:9px 16px;border-radius:99px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="data:image/png;base64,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" alt="" style="height:26px;vertical-align:-4px;margin-right:6px;filter:brightness(0) invert(1)"><span class="tck">Cortadería</span><span class="sep">/</span>Splitter</div>
+  <span class="tag" id="srctag">Adobe Analytics · GA4</span>
+  <button class="help-btn" id="btnHelp" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none"/></svg>
+    Instrucciones
+  </button>
+  <div class="credit">Dudas / sugerencias → Adri Vidal</div>
+</header>
+
+<div class="grid">
+
+  <!-- INPUT -->
+  <section class="card col-input">
+    <div class="input-head">
+      <h2>Petición RAW</h2>
+      <span class="hit-badge" id="hitBadge" data-empty>Esperando beacon</span>
+    </div>
+    <textarea id="introd" spellcheck="false" autocomplete="off"
+      placeholder="Pega aquí la llamada de Adobe Analytics o Google Analytics 4&#10;&#10;Adobe   →  red, beacon /b/ss/, Copy → Copy URL&#10;GA4     →  red, beacon /g/collect, Copy → Copy URL&#10;Charles →  clic derecho sobre la request, Copy URL"></textarea>
+    <div class="toolbar">
+      <button class="primary" id="btnSave" type="button" title="Guardar esta traza en el historial">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        Guardar traza
+      </button>
+      <button id="btnPaste" type="button" title="Pegar desde el portapapeles">
+        <svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
+        Pegar
+      </button>
+      <button id="btnCopy" type="button" title="Copiar la llamada decodificada">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Copiar
+      </button>
+      <button id="btnClear" type="button" title="Vaciar el cuadro de entrada">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+        Limpiar
+      </button>
+    </div>
+    <div class="hint">
+      <b>Guardar traza</b> la añade al historial de la derecha. Marca dos para comparar el diff.
+      Soporta formato corto (<code>v12</code>, <code>c4</code>) y largo, context data y Web SDK.
+    </div>
+    <div class="notice" id="notice"></div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="block-head"><span class="dot config"></span><h3>Llamada decodificada</h3></div>
+      <textarea id="completa" spellcheck="false" readonly placeholder="La query string decodificada, una variable por línea."></textarea>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <div class="results two col-results" id="results">
+    <div class="card">
+      <div class="empty-state" id="emptyState">
+        <div class="big">// sin beacon</div>
+        Pega una llamada de Adobe Analytics o GA4 para desglosarla.
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <aside class="card col-history">
+    <div class="hist-head">
+      <h2>Trazas guardadas</h2>
+      <span class="n" id="histN">0</span>
+    </div>
+    <div class="hist-list" id="histList">
+      <div class="hist-empty" id="histEmpty">
+        Aún no hay trazas.<br>Pega un beacon y dale a <b>Guardar traza</b>.
+      </div>
+    </div>
+    <div class="cmp-hint" id="cmpHint" style="display:none">Marca una segunda traza para comparar</div>
+    <div class="hist-foot" id="histFoot" style="display:none">
+      <button id="btnCompare" disabled>
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M3 12h7M14 12h7M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+        Comparar A · B
+      </button>
+      <button id="btnClearAll" title="Borrar todas las trazas">Vaciar</button>
+    </div>
+  </aside>
+
+</div>
+
+<!-- COMPARE OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="cmp">
+    <div class="cmp-top">
+      <h2>Comparación de trazas</h2>
+      <button class="x" id="cmpClose" type="button">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Cerrar
+      </button>
+    </div>
+    <div class="cmp-cols" id="cmpCols"></div>
+    <div class="cmp-summary" id="cmpSummary"></div>
+    <div class="cmp-legend">
+      <span><span class="lg-dot lg-chg"></span>Cambia de valor</span>
+      <span><span class="lg-dot lg-add"></span>Solo en B</span>
+      <span><span class="lg-dot lg-rem"></span>Solo en A</span>
+      <span><span class="lg-dot lg-eq"></span>Idéntica</span>
+    </div>
+    <div class="cmp-filter" id="cmpFilter">
+      <button data-f="diff" class="on">Solo diferencias</button>
+      <button data-f="all">Todas</button>
+      <button data-f="chg">Cambios</button>
+      <button data-f="add">Solo B</button>
+      <button data-f="rem">Solo A</button>
+    </div>
+    <div class="cmp-scroll">
+      <table class="cmp-table">
+        <thead><tr><th>Variable</th><th id="thA">A</th><th id="thB">B</th><th></th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- INSTRUCTIONS OVERLAY -->
+<div class="overlay" id="helpOverlay">
+  <div class="instr">
+    <div class="instr-top">
+      <h2>Instrucciones de uso</h2>
+      <button class="x" id="helpClose" type="button">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Cerrar
+      </button>
+    </div>
+    <div class="instr-body">
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--accent)"></span>¿Qué es Cortadería Splitter?</h3>
+        <p>Un parser visual de beacons de analítica. Pegas la URL de una llamada de medición y la herramienta la desglosa en bloques legibles, permitiéndote inspeccionar cada variable sin tener que leer la query string en crudo.</p>
+        <p><b>Soporta dos plataformas</b>, detectadas automáticamente:</p>
+        <ul>
+          <li><b>Adobe Analytics</b> — <code>AppMeasurement</code> (formato <code>/b/ss/</code>) y <code>Web SDK / Edge</code> (<code>/ee/</code>, <code>/interact</code>). Acepta formato largo (<code>eVar12</code>) y corto (<code>v12</code>, <code>c4</code>).</li>
+          <li><b>Google Analytics 4</b> — Measurement Protocol (<code>/g/collect</code>). Reconoce <code>en</code>, <code>ep.</code> / <code>epn.</code>, <code>up.</code>, productos <code>pr1…</code>, IDs de sesión y parámetros de dispositivo.</li>
+        </ul>
+        <p>La etiqueta junto al título indica qué plataforma se ha detectado en cada beacon.</p>
+      </div>
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--accent)"></span>Petición RAW — cómo obtener el beacon</h3>
+        <p>El cuadro de texto de la izquierda es donde pegas la llamada. Puedes obtenerla de varias fuentes:</p>
+        <ul>
+          <li><b>Chrome / Edge / Firefox:</b> abre DevTools → pestaña <b>Network</b> → filtra por <code>/b/ss/</code> → clic derecho sobre la petición → <b>Copy → Copy URL</b>.</li>
+          <li><b>Charles Proxy:</b> clic derecho sobre la request → <b>Copy URL</b> o <b>Copy Request</b>.</li>
+          <li><b>HPL Decoder Pro / Wormlytics:</b> copia la URL del beacon desde la interfaz de la herramienta.</li>
+        </ul>
+        <p>El parseo se ejecuta en vivo mientras escribes o pegas. También puedes usar el botón <b>Pegar</b> para leer directamente del portapapeles.</p>
+      </div>
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--accent)"></span>Barra de acciones</h3>
+        <ul>
+          <li><b>Guardar traza</b> — almacena el beacon actual en el panel de historial (tercera columna) para consultarlo más tarde o compararlo con otro.</li>
+          <li><b>Pegar</b> — lee el contenido del portapapeles y lo coloca en el cuadro de entrada. Requiere que el navegador permita acceso al clipboard.</li>
+          <li><b>Copiar</b> — copia al portapapeles la llamada decodificada completa (una variable por línea).</li>
+          <li><b>Limpiar</b> — vacía el cuadro de entrada y todos los paneles de resultados.</li>
+        </ul>
+      </div>
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--evar)"></span>Panel de resultados — bloques de variables</h3>
+        <p>Cuando pegas un beacon, la columna central lo desglosa automáticamente en cinco bloques:</p>
+        <ul>
+          <li><b>Configuración</b> — Report Suite (rsid), pageName, channel, server, URL, referrer, tipo de link, IDs de visitante, context data (<code>c.</code> / <code>cc.</code>), etc.</li>
+          <li><b>eVars · Custom Conversion</b> — todas las variables de conversión, ordenadas numéricamente.</li>
+          <li><b>props · Custom Traffic</b> — todas las variables de tráfico, ordenadas numéricamente.</li>
+          <li><b>Events</b> — la cadena de eventos de éxito (<code>event5,event12</code>, etc.).</li>
+          <li><b>Device</b> — resolución de pantalla, color, versión de JS, cookies, etc.</li>
+        </ul>
+        <p>Cada bloque muestra un contador con el número de variables que contiene. Los valores vacíos se marcan como <i>(vacío)</i>. La badge superior indica el tipo de hit: Page View, Custom Link, Download Link, Exit Link o trackAction.</p>
+        <p><b>Si el beacon es de GA4</b>, los bloques se reorganizan a su esquema propio: Configuración · sesión (Measurement ID, Client ID, Session ID, page location/title), Evento (<code>en</code>), Event params (<code>ep.</code> / <code>epn.</code>), User properties (<code>up.</code>), E-commerce (<code>pr1…</code>), Device / browser y Flags de sistema (<code>_ss</code>, <code>_ee</code>…).</p>
+      </div>
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--accent)"></span>Llamada decodificada</h3>
+        <p>Debajo de la barra de acciones se muestra la query string completa decodificada con <code>decodeURIComponent</code>, una variable por línea. Útil para copiar y pegar en un informe o en Confluence. Detecta y avisa si hay un <code>&amp;</code> sin codificar que haya partido una variable por la mitad.</p>
+      </div>
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--prop)"></span>Trazas guardadas — historial</h3>
+        <p>El panel de la derecha almacena las trazas que vayas guardando. Cada entrada muestra:</p>
+        <ul>
+          <li><b>Nombre automático</b> — se toma del <code>pageName</code> (o de <code>pev2</code> en links).</li>
+          <li><b>Tipo de hit</b>, <b>número de variables</b> y <b>hora</b> de guardado.</li>
+        </ul>
+        <p><b>Clic sobre una traza</b> la recarga en el cuadro de entrada para volver a ver su desglose. La <b>X</b> de cada fila la elimina individualmente. <b>Vaciar</b> borra todo el historial.</p>
+        <p>Si abres este archivo en tu navegador local, las trazas se guardan en <code>localStorage</code> y persisten entre recargas.</p>
+      </div>
+
+      <div class="instr-section">
+        <h3><span class="idot" style="background:var(--chg)"></span>Comparar trazas — diff</h3>
+        <p>Para comparar dos beacons, marca sus casillas en el historial. La primera queda como <b>A</b> (teal), la segunda como <b>B</b> (azul). Con ambas marcadas, pulsa <b>Comparar A · B</b>.</p>
+        <p>La vista de comparación muestra todas las variables lado a lado, etiquetadas por estado:</p>
+        <ul>
+          <li><b style="color:var(--chg)">CAMBIA</b> — la variable existe en ambas trazas pero su valor es diferente.</li>
+          <li><b style="color:var(--add)">+ B</b> — la variable solo existe en la traza B (se añadió).</li>
+          <li><b style="color:var(--rem)">− A</b> — la variable solo existe en la traza A (se eliminó).</li>
+          <li><b style="color:var(--faint)">=</b> — mismo valor en ambas trazas.</li>
+        </ul>
+        <p>Arriba se muestra un resumen con los contadores de cada tipo. Los botones de filtro permiten ver solo las diferencias, todos los cambios, o filtrar por categoría. Cierra con <span class="kbd">Esc</span>, la <b>X</b>, o clic fuera del panel.</p>
+        <p><b>Caso de uso típico:</b> guarda un beacon de la pantalla A de una operativa, navega a la pantalla B, guarda ese segundo beacon, y compara para verificar qué variables han cambiado entre ambas pantallas.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Guardado</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const introd=$("introd"), completa=$("completa"), results=$("results");
+  const hitBadge=$("hitBadge"), notice=$("notice"), srctag=$("srctag");
+
+  /* ---------- storage (localStorage when running as a local file; memory otherwise) ---------- */
+  const KEY="tck_adobe_traces_v1";
+  let memStore=null;
+  function loadStore(){
+    if(memStore!==null) return memStore;
+    try{ const r=localStorage.getItem(KEY); memStore = r?JSON.parse(r):[]; }
+    catch(e){ memStore=[]; }
+    return memStore;
+  }
+  function saveStore(){
+    try{ localStorage.setItem(KEY, JSON.stringify(memStore)); }catch(e){/* memory only */}
+  }
+  let traces = loadStore();
+  let nextId = traces.reduce((m,t)=>Math.max(m,t.id),0)+1;
+  let selA=null, selB=null;
+
+  /* ---------- parse helpers ---------- */
+  function safeDecode(s){
+    if(s==null) return "";
+    s=s.replace(/\+/g," ");
+    try{ return decodeURIComponent(s); }
+    catch(e){ try{ return decodeURIComponent(s.replace(/%(?![0-9A-Fa-f]{2})/g,"%25")); }catch(e2){ return s; } }
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  function extract(raw){
+    raw=(raw||"").trim(); if(!raw) return null;
+    // A pasted "Copy Request" from Charles may include headers + a blank line + body.
+    // Split URL/header part from a POST body if present.
+    let urlPart=raw, body="";
+    const dbl=raw.indexOf("\n\n");
+    if(dbl!==-1){ urlPart=raw.slice(0,dbl); body=raw.slice(dbl+2).trim(); }
+    // take the first line that looks like a URL/query as the main line
+    const firstLine=(urlPart.split("\n").find(l=>/[?&]=?|\/(b\/ss|g\/collect|ee|collect)/.test(l))||urlPart.split("\n")[0]||"").trim();
+    let query="";
+    const q=firstLine.indexOf("?"); query = q!==-1 ? firstLine.slice(q+1) : firstLine;
+    const hsh=query.indexOf("#"); if(hsh!==-1) query=query.slice(0,hsh);
+    return {raw:firstLine, query, body, fullRaw:raw};
+  }
+
+  // detect analytics source: 'ga4' | 'adobe'
+  function detectSource(raw, query){
+    if(/google-analytics\.com|\/g\/collect|\/mp\/collect|analytics\.google\.com/.test(raw)) return "ga4";
+    if(/(?:^|&)tid=G-/.test(query) && /(?:^|&)en=/.test(query)) return "ga4"; // bare GA4 query
+    if(/(?:^|&)v=2&/.test(query) && /(?:^|&)cid=/.test(query) && /(?:^|&)en=/.test(query)) return "ga4";
+    return "adobe";
+  }
+
+  /* ===== ADOBE ===== */
+  function adobeRsid(raw){ const m=raw.match(/\/b\/ss\/([^\/]+)\//); return m?m[1]:""; }
+  function adobeIsEdge(raw){ return /\/ee\/|\/interact/.test(raw); }
+  function adobeHitType(q){
+    if(/lnk_o/.test(q)) return "Custom Link";
+    if(/lnk_d/.test(q)) return "Download Link";
+    if(/lnk_e/.test(q)) return "Exit Link";
+    if(/(?:^|&)pe=/.test(q)) return "Link (trackAction)";
+    return "Page View";
+  }
+  function adobeClassify(key){
+    let m;
+    if((m=key.match(/^v(\d+)$/))||(m=key.match(/^evar(\d+)$/))) return ["evar",+m[1],"eVar"+m[1]];
+    if((m=key.match(/^c(\d+)$/))||(m=key.match(/^prop(\d+)$/))) return ["prop",+m[1],"prop"+m[1]];
+    if((m=key.match(/^l(\d+)$/))||(m=key.match(/^hier(\d+)$/))) return ["config",900+ +m[1],"hier"+m[1]];
+    if(key==="events"||key==="v0") return ["event",0,"events"];
+    if(/^(c|cc)\./.test(key)) return ["config",800,key];
+    return null;
+  }
+  const AA_LABELS={pageName:"pageName",g:"URL (g)",r:"Referrer (r)",t:"Local time (t)",server:"server",ch:"channel (ch)",ns:"Namespace (ns)",pageType:"pageType",pe:"Link type (pe)",pev1:"pev1",pev2:"Link / URL (pev2)",pev3:"pev3",aid:"AID",mid:"MID (ECID)",vid:"Visitor ID",ce:"Charset (ce)",cl:"Cookie lifetime",s:"Resolution (s)",c:"Color depth (c)",j:"JS version (j)",v:"Java (v)",k:"Cookies (k)",bw:"Browser w (bw)",bh:"Browser h (bh)",p:"Plugins (p)",AQB:"AQB",AQE:"AQE",ndh:"ndh",ts:"Timestamp (ts)",cc:"Currency (cc)",pl:"Products (pl)",pid:"pid",pidt:"pidt",oid:"oid",mcorgid:"Org ID"};
+  const AA_CONFIG=new Set(["pageName","g","r","t","server","ch","ns","pageType","pe","pev1","pev2","pev3","channel","cc","pl","products","purchaseID","ce","ts","mcorgid","aid","mid","vid"]);
+  const AA_DEVICE=new Set(["s","c","j","v","k","bw","bh","p","cl","AQB","AQE","ndh"]);
+
+  function parseAdobe(raw, query){
+    const pairs=query.split("&").filter(Boolean);
+    const vars=[]; let badAmp=false;
+    pairs.forEach(p=>{
+      const eq=p.indexOf("="); const key=eq===-1?p:p.slice(0,eq);
+      const val=eq===-1?"":safeDecode(p.slice(eq+1));
+      const c=adobeClassify(key);
+      if(c){ vars.push({key, disp:c[2], val, bucket:c[0], order:c[1]}); return; }
+      if(AA_DEVICE.has(key)){ vars.push({key, disp:AA_LABELS[key]||key, val, bucket:"device", order:0}); return; }
+      vars.push({key, disp:AA_LABELS[key]||key, val, bucket:"config", order:AA_CONFIG.has(key)?0:500});
+      if(eq===-1 && !/^(AQB|AQE|ndh)$/.test(key) && key.length>2) badAmp=true;
+    });
+    const rsid=adobeRsid(raw);
+    return {
+      source:"adobe", rsid, isEdge:adobeIsEdge(raw),
+      type:adobeHitType(query), srcLabel: adobeIsEdge(raw)?"Web SDK (Edge)":"AppMeasurement",
+      vars, count:pairs.length, badAmp,
+      // blocks definition for rendering (kind,title)
+      blocks:[
+        ["config","Configuración"],["evar","eVars · Custom Conversion"],
+        ["prop","props · Custom Traffic"],["event","Events"],["device","Device"]
+      ]
+    };
+  }
+
+  /* ===== GA4 ===== */
+  function ga4HitType(q){
+    const m=q.match(/(?:^|&)en=([^&]+)/);
+    if(m) return safeDecode(m[1]);   // event name is the hit type in GA4
+    return "page_view";
+  }
+  function ga4Classify(key){
+    if(key==="en") return ["event","Event name (en)",0];
+    if(/^ep\./.test(key)) return ["eparam","ep · "+key.slice(3),0];
+    if(/^epn\./.test(key)) return ["eparam","epn · "+key.slice(4),0];
+    if(/^up\./.test(key)) return ["uprop","up · "+key.slice(3),0];
+    if(/^upn\./.test(key)) return ["uprop","upn · "+key.slice(4),0];
+    if(/^pr\d+$/.test(key)) return ["ecom",key,+key.slice(2)];
+    return null;
+  }
+  const GA4_LABELS={v:"Protocol version (v)",tid:"Measurement ID (tid)",gtm:"GTM hash (gtm)",cid:"Client ID (cid)",sid:"Session ID (sid)",sct:"Session count (sct)",seg:"Session engaged (seg)",dl:"Page location (dl)",dt:"Page title (dt)",dr:"Referrer (dr)",cu:"Currency (cu)",_et:"Engagement time (_et)",uid:"User ID (uid)",_fid:"Firebase ID (_fid)",tt:"Traffic type (tt)",gcs:"Consent status (gcs)",gcd:"Consent default (gcd)",ir:"Ignore referrer (ir)",_dbg:"Debug (_dbg)",_uip:"User IP (_uip)",pscdl:"Privacy sandbox (pscdl)"};
+  const GA4_SESSION=new Set(["_ss","_fv","_ee","_nsi","_s","_p","_c","_eu","_gaz","_glv","richsstsse"]);
+  const GA4_DEVICE=new Set(["sr","ul","uaa","uab","uafvl","uamb","uam","uap","uapv","uaw","_z"]);
+
+  function parseGA4(raw, query, body){
+    // GA4: common params live in the URL query; each non-empty body line is an event payload.
+    const eventLines = (body||"").split("\n").map(s=>s.trim()).filter(Boolean);
+    const multi = eventLines.length > 1;
+    // build the list of "segments" to parse: query first, then each body line
+    const segments = [];
+    segments.push({raw:query, ev:null});
+    eventLines.forEach((line,i)=> segments.push({raw:line, ev: multi? (i+1):null}));
+
+    const vars=[];
+    segments.forEach(seg=>{
+      const pairs=seg.raw.split("&").filter(Boolean);
+      pairs.forEach(p=>{
+        const eq=p.indexOf("="); const key=eq===-1?p:p.slice(0,eq);
+        const val=eq===-1?"":safeDecode(p.slice(eq+1));
+        const c=ga4Classify(key);
+        const tag = seg.ev ? " ["+seg.ev+"]" : "";
+        if(c){ vars.push({key, disp:c[1]+tag, val, bucket:c[0], order:c[2]}); return; }
+        if(GA4_SESSION.has(key)){ vars.push({key, disp:(GA4_LABELS[key]||key)+tag, val, bucket:"session", order:0}); return; }
+        if(GA4_DEVICE.has(key)){ vars.push({key, disp:(GA4_LABELS[key]||key)+tag, val, bucket:"device", order:0}); return; }
+        vars.push({key, disp:(GA4_LABELS[key]||key)+tag, val, bucket:"config", order:GA4_LABELS[key]?0:500});
+      });
+    });
+    const tid=(query.match(/(?:^|&)tid=([^&]+)/)||[])[1]||"";
+    // hit type: if multiple events, summarise; else the single en
+    let type;
+    if(multi){ type = eventLines.length+" eventos"; }
+    else { const all=[query].concat(eventLines).join("&"); type=ga4HitType(all); }
+    return {
+      source:"ga4", rsid:tid?safeDecode(tid):"", isEdge:false,
+      type, srcLabel:"GA4 · Measurement Protocol",
+      vars, count:vars.length, badAmp:false,
+      blocks:[
+        ["config","Configuración · sesión"],["event","Evento"],
+        ["eparam","Event params (ep / epn)"],["uprop","User properties (up)"],
+        ["ecom","E-commerce (productos)"],["device","Device / browser"],["session","Flags de sistema"]
+      ]
+    };
+  }
+
+  // unified entry. returns normalized parse object or null
+  function parseRaw(raw){
+    const ext=extract(raw); if(!ext||(!ext.query && !ext.body)) return null;
+    const src=detectSource(ext.fullRaw||ext.raw, ext.query);
+    return src==="ga4" ? parseGA4(ext.raw, ext.query, ext.body) : parseAdobe(ext.raw, ext.query);
+  }
+
+  /* ---------- live render of current input ---------- */
+  function render(){
+    const p=parseRaw(introd.value);
+    notice.classList.remove("show");
+    if(!p){
+      hitBadge.textContent="Esperando beacon"; hitBadge.setAttribute("data-empty","");
+      completa.value="";
+      results.innerHTML='<div class="card"><div class="empty-state"><div class="big">// sin beacon</div>Pega una llamada de Adobe Analytics o GA4 para desglosarla.</div></div>';
+      return p;
+    }
+    hitBadge.textContent=p.type; hitBadge.removeAttribute("data-empty");
+    srctag.textContent=p.srcLabel;
+    completa.value = p.vars.map(v=> v.key + (v.val===""?"":"="+v.val)).join("\n");
+
+    // bucket all vars
+    const buckets={};
+    p.blocks.forEach(b=>buckets[b[0]]=[]);
+    p.vars.forEach(v=>{ (buckets[v.bucket]=buckets[v.bucket]||[]).push(v); });
+
+    // lead the first (config) block with the suite / measurement id
+    const idLabel = p.source==="ga4" ? "Measurement ID" : "Report Suite";
+    const firstKind = p.blocks[0][0];
+    if(p.rsid && p.source==="adobe"){ // GA4 already lists tid in config
+      buckets[firstKind]=[{disp:idLabel,val:p.rsid}].concat(sortB(buckets[firstKind]||[]));
+    }
+
+    let html="";
+    p.blocks.forEach(([kind,title])=>{
+      let rows=buckets[kind]||[];
+      // sort numbered buckets ascending; leave event/ecom/eparam in natural-ish order
+      if(["config","evar","prop","device"].includes(kind)) rows=sortB(rows);
+      html+=block(kind,title,rows,"b-"+kind);
+    });
+    if(p.badAmp) html+='<div class="notice show" style="grid-column:1/-1">⚠ Posible valor con &amp; sin codificar: una variable se ha partido. Revisa la llamada origen.</div>';
+    results.innerHTML = html || '<div class="card"><div class="empty-state">Sin variables reconocidas.</div></div>';
+    return p;
+  }
+  function sortB(a){ return a.slice().sort((x,y)=>(x.order-y.order)||x.disp.localeCompare(y.disp)); }
+  const DOT={config:"config",evar:"evar",prop:"prop",event:"event",device:"device",eparam:"eparam",uprop:"uprop",ecom:"ecom",session:"session"};
+  function block(kind,title,rows,cls){
+    if(!rows.length) return "";
+    const body=rows.map(r=>{
+      const v=(r.val===""||r.val==null)?'<span class="empty">(vacío)</span>':esc(r.val);
+      return '<tr><td class="k">'+esc(r.disp)+'</td><td class="v">'+v+'</td></tr>';
+    }).join("");
+    return '<div class="card"><div class="block-head"><span class="dot '+(DOT[kind]||"config")+'"></span><h3>'+esc(title)+'</h3><span class="count">'+rows.length+'</span></div><table class="kv '+cls+'"><tbody>'+body+'</tbody></table></div>';
+  }
+
+  /* ---------- history ---------- */
+  function autoName(p){
+    if(p.source==="ga4"){
+      const dt=p.vars.find(v=>v.key==="dt");
+      if(dt && dt.val) return p.type+" · "+dt.val;
+      const dl=p.vars.find(v=>v.key==="dl");
+      if(dl && dl.val){ try{ return p.type+" · "+new URL(dl.val).pathname; }catch(e){} }
+      return p.type + (p.rsid?" · "+p.rsid:"");
+    }
+    const pn=p.vars.find(v=>v.key==="pageName");
+    if(pn && pn.val) return pn.val;
+    const pv2=p.vars.find(v=>v.key==="pev2");
+    if(pv2 && pv2.val) return pv2.val;
+    return p.type + (p.rsid?" · "+p.rsid:"");
+  }
+  function timeNow(){
+    const d=new Date();
+    return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  }
+  function saveTrace(){
+    const raw=introd.value.trim();
+    const p=parseRaw(raw);
+    if(!p){ toast("Nada que guardar"); return; }
+    traces.unshift({ id:nextId++, raw, name:autoName(p), type:p.type, source:p.source, rsid:p.rsid, count:p.count, ts:timeNow() });
+    saveStore(); renderHistory(); toast("Traza guardada");
+  }
+  function removeTrace(id){
+    traces=traces.filter(t=>t.id!==id);
+    memStore=traces;
+    if(selA===id) selA=null;
+    if(selB===id) selB=null;
+    saveStore(); renderHistory();
+  }
+  function clearAll(){
+    if(!traces.length) return;
+    traces=[]; memStore=[]; selA=null; selB=null; saveStore(); renderHistory(); toast("Historial vaciado");
+  }
+  function toggleSelect(id){
+    if(selA===id){ selA=selB; selB=null; }
+    else if(selB===id){ selB=null; }
+    else if(selA===null){ selA=id; }
+    else if(selB===null){ selB=id; }
+    else { selA=selB; selB=id; }    // rotate: oldest drops
+    renderHistory();
+  }
+  function loadTrace(id){
+    const t=traces.find(x=>x.id===id); if(!t) return;
+    introd.value=t.raw; render(); window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderHistory(){
+    $("histN").textContent=traces.length;
+    const list=$("histList");
+    if(!traces.length){
+      list.innerHTML='<div class="hist-empty">Aún no hay trazas.<br>Pega un beacon y dale a <b>Guardar traza</b>.</div>';
+      $("histFoot").style.display="none"; $("cmpHint").style.display="none"; return;
+    }
+    $("histFoot").style.display="flex";
+    list.innerHTML = traces.map(t=>{
+      const cls = t.id===selA?"sel-a":(t.id===selB?"sel-b":"");
+      const mark = t.id===selA?"A":(t.id===selB?"B":"");
+      const srcBadge = t.source==="ga4"
+        ? '<span class="hi-src ga4">GA4</span>'
+        : '<span class="hi-src aa">AA</span>';
+      return '<div class="hist-item '+cls+'" data-id="'+t.id+'">'+
+        '<div class="hi-check" data-act="sel" data-id="'+t.id+'">'+mark+'</div>'+
+        '<div class="hi-body" data-act="load" data-id="'+t.id+'">'+
+          '<div class="hi-name" title="'+esc(t.name)+'">'+srcBadge+esc(t.name)+'</div>'+
+          '<div class="hi-meta"><span class="hi-type">'+esc(t.type)+'</span>'+t.count+' vars · '+esc(t.ts)+'</div>'+
+        '</div>'+
+        '<button class="hi-x" data-act="del" data-id="'+t.id+'" title="Eliminar traza">'+
+          '<svg viewBox="0 0 24 24" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M18 6 6 18M6 6l12 12"/></svg>'+
+        '</button>'+
+      '</div>';
+    }).join("");
+    const ready = selA!==null && selB!==null;
+    $("btnCompare").disabled = !ready;
+    $("cmpHint").style.display = (selA!==null && selB===null) ? "block" : "none";
+  }
+  $("histList").addEventListener("click", e=>{
+    const el=e.target.closest("[data-act]"); if(!el) return;
+    const id=+el.getAttribute("data-id"); const act=el.getAttribute("data-act");
+    if(act==="del"){ e.stopPropagation(); removeTrace(id); }
+    else if(act==="sel"){ e.stopPropagation(); toggleSelect(id); }
+    else if(act==="load"){ toggleSelect(id); loadTrace(id); }
+  });
+
+  /* ---------- compare / diff ---------- */
+  let lastDiff=null, diffFilter="diff";
+  function buildMap(raw){
+    const p=parseRaw(raw); const m=new Map(); const meta=new Map();
+    if(p){
+      p.vars.forEach(v=>{ m.set(v.key, v.val); meta.set(v.key, v.disp); });
+      if(p.rsid && p.source==="adobe"){ m.set("rsid", p.rsid); meta.set("rsid","Report Suite"); }
+    }
+    return {map:m, meta, parse:p};
+  }
+  function doCompare(){
+    const ta=traces.find(t=>t.id===selA), tb=traces.find(t=>t.id===selB);
+    if(!ta||!tb) return;
+    const A=buildMap(ta.raw), B=buildMap(tb.raw);
+    const keys=new Set([...A.map.keys(), ...B.map.keys()]); keys.delete("__rsid");
+    const rows=[];
+    keys.forEach(k=>{
+      const inA=A.map.has(k), inB=B.map.has(k);
+      const va=inA?A.map.get(k):null, vb=inB?B.map.get(k):null;
+      let status;
+      if(inA&&inB) status = (va===vb)?"eq":"chg";
+      else if(inB) status="add"; else status="rem";
+      const disp = A.meta.get(k)||B.meta.get(k)||k;
+      rows.push({key:k,disp,va,vb,inA,inB,status});
+    });
+    // order: changed, only-B, only-A, equal; within group by display name
+    const rank={chg:0,add:1,rem:2,eq:3};
+    rows.sort((x,y)=> (rank[x.status]-rank[y.status]) || x.disp.localeCompare(y.disp));
+    const sum={chg:0,add:0,rem:0,eq:0}; rows.forEach(r=>sum[r.status]++);
+    lastDiff={rows,sum,ta,tb};
+    $("cmpCols").innerHTML='<span class="ca">A · '+esc(ta.name)+'</span><span class="cb">B · '+esc(tb.name)+'</span>';
+    $("thA").innerHTML='<span style="color:var(--accent)">A</span> · '+esc(ta.name);
+    $("thB").innerHTML='<span style="color:var(--evar)">B</span> · '+esc(tb.name);
+    $("cmpSummary").innerHTML=
+      '<span><b style="color:var(--chg)">'+sum.chg+'</b> cambian</span>'+
+      '<span><b style="color:var(--add)">'+sum.add+'</b> solo en B</span>'+
+      '<span><b style="color:var(--rem)">'+sum.rem+'</b> solo en A</span>'+
+      '<span><b style="color:var(--faint)">'+sum.eq+'</b> idénticas</span>'+
+      '<span>'+rows.length+' variables en total</span>';
+    diffFilter="diff"; setFilterButtons(); renderDiff();
+    $("overlay").classList.add("show");
+  }
+  function setFilterButtons(){
+    $("cmpFilter").querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.getAttribute("data-f")===diffFilter));
+  }
+  function renderDiff(){
+    if(!lastDiff) return;
+    const show = lastDiff.rows.filter(r=>{
+      if(diffFilter==="all") return true;
+      if(diffFilter==="diff") return r.status!=="eq";
+      return r.status===diffFilter;
+    });
+    const cell=(v,inIt)=> inIt ? (v===""?'<span class="gone">(vacío)</span>':esc(v)) : '<span class="gone">— no presente —</span>';
+    const TAG={chg:"chg",add:"add",rem:"rem",eq:"eq"};
+    const TAGTXT={chg:"CAMBIA",add:"+ B",rem:"− A",eq:"="};
+    $("cmpBody").innerHTML = show.length ? show.map(r=>
+      '<tr class="r-'+r.status+'">'+
+        '<td class="key" title="'+esc(r.key)+'">'+esc(r.disp)+'</td>'+
+        '<td class="va">'+cell(r.va,r.inA)+'</td>'+
+        '<td class="vb">'+cell(r.vb,r.inB)+'</td>'+
+        '<td class="tagcell"><span class="difftag '+TAG[r.status]+'">'+TAGTXT[r.status]+'</span></td>'+
+      '</tr>').join("")
+      : '<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--faint)">Sin variables en esta vista.</td></tr>';
+  }
+  $("cmpFilter").addEventListener("click", e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    diffFilter=b.getAttribute("data-f"); setFilterButtons(); renderDiff();
+  });
+  $("btnCompare").addEventListener("click", doCompare);
+  $("cmpClose").addEventListener("click", ()=>$("overlay").classList.remove("show"));
+  $("overlay").addEventListener("click", e=>{ if(e.target===$("overlay")) $("overlay").classList.remove("show"); });
+
+  /* ---------- help overlay ---------- */
+  $("btnHelp").addEventListener("click", ()=>$("helpOverlay").classList.add("show"));
+  $("helpClose").addEventListener("click", ()=>$("helpOverlay").classList.remove("show"));
+  $("helpOverlay").addEventListener("click", e=>{ if(e.target===$("helpOverlay")) $("helpOverlay").classList.remove("show"); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("overlay").classList.remove("show"); $("helpOverlay").classList.remove("show"); } });
+
+  /* ---------- toast ---------- */
+  let toastT;
+  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1400); }
+
+  /* ---------- buttons ---------- */
+  $("btnSave").addEventListener("click", saveTrace);
+  $("btnClearAll").addEventListener("click", clearAll);
+  $("btnClear").addEventListener("click", ()=>{ introd.value=""; completa.value=""; render(); introd.focus(); });
+  $("btnCopy").addEventListener("click", async ()=>{
+    if(!completa.value){ toast("Nada que copiar"); return; }
+    try{ await navigator.clipboard.writeText(completa.value); toast("Copiado"); }
+    catch(e){ completa.select(); document.execCommand("copy"); toast("Copiado"); }
+  });
+  $("btnPaste").addEventListener("click", async ()=>{
+    try{ const t=await navigator.clipboard.readText(); introd.value=t; render(); introd.focus(); toast("Pegado"); }
+    catch(e){ toast("Permite el portapapeles o pega con Ctrl+V"); introd.focus(); }
+  });
+  introd.addEventListener("input", render);
+  introd.addEventListener("paste", ()=>setTimeout(render,0));
+
+  /* init */
+  render(); renderHistory();
+})();
+</script>
+</body>
+</html>
